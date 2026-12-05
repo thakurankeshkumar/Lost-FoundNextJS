@@ -13,13 +13,8 @@ function normalizeText(value = "") {
 }
 
 function calculateTextSimilarity(reportA, reportB) {
-  const wordsA = new Set(
-    normalizeText(`${reportA.title} ${reportA.description}`)
-  );
-
-  const wordsB = new Set(
-    normalizeText(`${reportB.title} ${reportB.description}`)
-  );
+  const wordsA = new Set(normalizeText(`${reportA.title} ${reportA.description}`));
+  const wordsB = new Set(normalizeText(`${reportB.title} ${reportB.description}`));
 
   if (wordsA.size === 0 || wordsB.size === 0) return 0;
 
@@ -30,10 +25,7 @@ function calculateTextSimilarity(reportA, reportB) {
 }
 
 function calculateDateScore(dateA, dateB) {
-  const difference = Math.abs(
-    new Date(dateA).getTime() - new Date(dateB).getTime()
-  );
-
+  const difference = Math.abs(new Date(dateA).getTime() - new Date(dateB).getTime());
   const days = difference / (1000 * 60 * 60 * 24);
 
   if (days <= 1) return 15;
@@ -70,18 +62,12 @@ export function calculateMatch(reportA, reportB) {
     reasons.push("Similar title or description");
   }
 
-  const dateScore = calculateDateScore(
-    reportA.incidentDate,
-    reportB.incidentDate
-  );
+  const dateScore = calculateDateScore(reportA.incidentDate, reportB.incidentDate);
 
   if (dateScore > 0) {
     score += dateScore;
     reasons.push("Incident dates are close");
   }
 
-  return {
-    score: Math.min(score, 100),
-    reasons,
-  };
+  return { score: Math.min(score, 100), reasons, };
 }
