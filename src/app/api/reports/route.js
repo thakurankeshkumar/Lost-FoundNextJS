@@ -10,16 +10,8 @@ const reportSchema = z.object({
     type: z.enum(["lost", "found"]),
     title: z.string().trim().min(3).max(100),
     description: z.string().trim().min(10).max(1000),
-    category: z.enum([
-        "Electronics",
-        "Documents",
-        "Accessories",
-        "Bags",
-        "Clothing",
-        "Jewelry",
-        "Pets",
-        "Other",
-    ]),
+    category: z.enum(["Electronics", "Documents", "Accessories", "Bags", "Clothing",
+        "Jewelry", "Pets", "Other",]),
     city: z.string().trim().min(2).max(80),
     state: z.string().trim().min(2).max(80),
     country: z.string().trim().min(2).max(80).default("India"),
@@ -43,10 +35,7 @@ export async function GET(request) {
         const city = searchParams.get("city")?.trim();
 
         const page = Math.max(1, Number(searchParams.get("page")) || 1);
-        const limit = Math.min(
-            30,
-            Math.max(1, Number(searchParams.get("limit")) || 10)
-        );
+        const limit = Math.min(30, Math.max(1, Number(searchParams.get("limit")) || 10));
 
         const filter = { status: "active" };
 
@@ -68,10 +57,7 @@ export async function GET(request) {
         }
 
         if (search) {
-            const safeSearch = search.slice(0, 80).replace(
-                /[.*+?^${}()|[\]\\]/g,
-                "\\$&"
-            );
+            const safeSearch = search.slice(0, 80).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
             filter.$or = [
                 { title: { $regex: safeSearch, $options: "i" } },
@@ -87,7 +73,6 @@ export async function GET(request) {
                 .skip((page - 1) * limit)
                 .limit(limit)
                 .lean(),
-
             Report.countDocuments(filter),
         ]);
 
@@ -95,16 +80,10 @@ export async function GET(request) {
             success: true,
             message: "Products Reports",
             reports,
-            pagination: {
-                page,
-                limit,
-                total,
-                totalPages: Math.ceil(total / limit),
-            },
+            pagination: { page, limit, total, totalPages: Math.ceil(total / limit), },
         });
     } catch (error) {
         console.error("Fetch reports error:", error);
-
         return NextResponse.json(
             { success: false, message: "Unable to fetch reports" },
             { status: 500 }
@@ -140,10 +119,7 @@ export async function POST(request) {
 
         await connectDB();
 
-        const report = await Report.create({
-            ...result.data,
-            userId: auth.user._id,
-        });
+        const report = await Report.create({ ...result.data, userId: auth.user._id, });
 
         return NextResponse.json(
             {
@@ -163,7 +139,6 @@ export async function POST(request) {
         );
     } catch (error) {
         console.error("Create report error:", error);
-
         return NextResponse.json(
             { success: false, message: "Unable to create report" },
             { status: 500 }
