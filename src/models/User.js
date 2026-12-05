@@ -8,25 +8,21 @@ const userSchema = new mongoose.Schema(
       trim: true,
       minlength: 2,
       maxlength: 60,
-    },
-    email: {
+    }, email: {
       type: String,
       required: true,
       unique: true,
       lowercase: true,
       trim: true,
-    },
-    passwordHash: {
+    }, passwordHash: {
       type: String,
       required: true,
       select: false,
-    },
-    role: {
+    }, role: {
       type: String,
       enum: ["user", "admin"],
       default: "user",
-    },
-    status: {
+    }, status: {
       type: String,
       enum: ["active", "blocked"],
       default: "active",

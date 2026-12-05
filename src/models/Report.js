@@ -7,63 +7,47 @@ const reportSchema = new mongoose.Schema(
       ref: "User",
       required: true,
       index: true,
-    },
-    type: {
+    }, type: {
       type: String,
       enum: ["lost", "found"],
       required: true,
-    },
-    title: {
+    }, title: {
       type: String,
       required: true,
       trim: true,
       maxlength: 100,
-    },
-    description: {
+    }, description: {
       type: String,
       required: true,
       trim: true,
       maxlength: 1000,
-    },
-    category: {
+    }, category: {
       type: String,
-      enum: [
-        "Electronics", "Documents",
-        "Accessories", "Bags", "Clothing",
-        "Jewelry", "Pets", "Other",
-      ],
+      enum: ["Electronics", "Documents", "Accessories", "Bags", "Clothing", "Jewelry", "Pets", "Other",],
       required: true,
-    },
-    city: {
+    }, city: {
       type: String,
       required: true,
       trim: true,
       maxlength: 80,
-    },
-    state: {
+    }, state: {
       type: String,
       required: true,
       trim: true,
       maxlength: 80,
-    },
-    country: {
+    }, country: {
       type: String,
       default: "India",
       trim: true,
-    },
-    incidentDate: {
+    }, incidentDate: {
       type: Date,
       required: true,
-    },
-    // Private details used later during ownership verification.
-    // Never expose this field in public report APIs.
-    privateDetails: {
+    }, privateDetails: {
       type: String,
       required: true,
       select: false,
       maxlength: 1000,
-    },
-    images: {
+    }, images: {
       type: [
         {
           url: { type: String, required: true },
@@ -71,14 +55,12 @@ const reportSchema = new mongoose.Schema(
         },
       ],
       default: [],
-    },
-    status: {
+    }, status: {
       type: String,
       enum: ["active", "resolved", "removed", "under_review"],
       default: "active",
       index: true,
-    },
-    acceptedClaimId: {
+    }, acceptedClaimId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Claim",
       default: null,
