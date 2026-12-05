@@ -1,6 +1,4 @@
-
 "use client";
-
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -8,7 +6,6 @@ import SiteNavbar from "@/components/SiteNavbar";
 
 export default function LoginPage() {
     const router = useRouter();
-
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -22,9 +19,7 @@ export default function LoginPage() {
         try {
             const response = await fetch("/api/auth/login", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: { "Content-Type": "application/json", },
                 body: JSON.stringify({ email, password }),
             });
 
@@ -48,81 +43,54 @@ export default function LoginPage() {
         <div className="min-h-screen bg-slate-50">
             <SiteNavbar />
             <main className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-5 py-12">
-              <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
-                <div>
-                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-                        Welcome back
-                    </h1>
-                    <p className="mt-2 text-sm leading-6 text-slate-500">
-                        Log in to manage your reports and find your belongings.
-                    </p>
-                </div>
-
-                <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
                     <div>
-                        <label
-                            htmlFor="email"
-                            className="mb-2 block text-sm font-semibold text-slate-700"
-                        >
-                            Email address
-                        </label>
-                        <input
-                            id="email"
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder="you@example.com"
-                            autoComplete="email"
-                            required
-                            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                        />
-                    </div>
-
-                    <div>
-                        <label
-                            htmlFor="password"
-                            className="mb-2 block text-sm font-semibold text-slate-700"
-                        >
-                            Password
-                        </label>
-                        <input
-                            id="password"
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            placeholder="Enter your password"
-                            autoComplete="current-password"
-                            required
-                            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                        />
-                    </div>
-
-                    {error && (
-                        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
-                            {error}
+                        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Welcome back</h1>
+                        <p className="mt-2 text-sm leading-6 text-slate-500">
+                            Log in to manage your reports and find your belongings.
                         </p>
-                    )}
+                    </div>
 
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="w-full rounded-xl bg-blue-600 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                        {loading ? "Logging in..." : "Log in"}
-                    </button>
-                </form>
+                    <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                        <div>
+                            <label htmlFor="email" className="mb-2 block text-sm font-semibold text-slate-700">
+                                Email address
+                            </label>
+                            <input
+                                id="email" type="email" value={email}
+                                onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
+                                autoComplete="email" required
+                                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                            />
+                        </div>
 
-                <p className="mt-7 text-center text-sm text-slate-500">
-                    Don&apos;t have an account?{" "}
-                    <Link
-                        href="/register"
-                        className="font-semibold text-blue-600 hover:text-blue-700"
-                    >
-                        Create account
-                    </Link>
-                </p>
+                        <div>
+                            <label htmlFor="password" className="mb-2 block text-sm font-semibold text-slate-700">
+                                Password
+                            </label>
+                            <input id="password" type="password"
+                                value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password"
+                                autoComplete="current-password" required
+                                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                            />
+                        </div>
 
-              </div>
+                        {error && (<p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>)}
+
+                        <button type="submit" disabled={loading}
+                            className="w-full rounded-xl bg-blue-600 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+                            {loading ? "Logging in..." : "Log in"}
+                        </button>
+                    </form>
+
+                    <p className="mt-7 text-center text-sm text-slate-500">
+                        Don&apos;t have an account?{" "}
+                        <Link href="/register" className="font-semibold text-blue-600 hover:text-blue-700">
+                            Create account
+                        </Link>
+                    </p>
+
+                </div>
             </main>
         </div>
     );
