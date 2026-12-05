@@ -49,23 +49,17 @@ export async function GET(request, context) {
       status: "active",
       userId: { $ne: report.userId },
       _id: { $ne: report._id },
+    }).select("-privateDetails -images.publicId").populate("userId", "name").sort({ createdAt: -1 })
+      .limit(50).lean();
+
+    const matches = candidates.map((candidate) => {
+      const result = calculateMatch(report, candidate);
+      return {
+        report: candidate,        
+        matchScore: result.score,
+        matchReasons: result.reasons,
+      };
     })
-      .select("-privateDetails -images.publicId")
-      .populate("userId", "name")
-      .sort({ createdAt: -1 })
-      .limit(300)
-      .lean();
-
-    const matches = candidates
-      .map((candidate) => {
-        const result = calculateMatch(report, candidate);
-
-        return {
-          report: candidate,
-          matchScore: result.score,
-          matchReasons: result.reasons,
-        };
-      })
       .filter((item) => item.matchScore >= 35)
       .sort((a, b) => b.matchScore - a.matchScore)
       .slice(0, 10);
